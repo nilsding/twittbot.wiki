@@ -45,8 +45,8 @@ class Greeter < Twittbot::BotPart
     reply(Greeter::Greetings.sample, reply_all: true)
   end
   
-  # Direct message command, only for admins
-  command, :add_greeting
+  # Direct message command only for admins
+  command :add_greeting
   def add_greeting(args, user)
     Greeter::RandomReplies.create(text: args)
     
