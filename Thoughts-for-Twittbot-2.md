@@ -101,6 +101,26 @@ those prefixed tables which should work well enough.
 
 Twittbot barely has any usage documentation (only API docs) and no guides.  To
 make the start of a bot easier, we should document everything (including API)
-and create guides (e.g. how to generate new botparts, create db migrations and
+and create guides (e.g. how to generate new BotParts, create DB migrations and
 models, how to test your bot).  This will probably be the most time-consuming
 part of the rewrite.
+
+## Support for other platforms / Plug-ins as gems
+
+It would be really awesome to also have support for other (bot) platforms (e.g.
+Telegram, IRC, GNU Social).  This could be realised by adding plug-in
+facilities.  Those plug-ins can be packaged as gems and then added to the bot by
+simply adding the needed plug-ins as to the `gems.rb`.
+
+With a plug-in facility, the `twittbot` gem could be reduced to the following:
+
+- template instanciator (`twittbot new`)
+- bot lifecycle management (including but not limited to managing platform
+  plug-ins, starting the bot, running tasks, maybe also database stuff)
+
+The actual Twitter functionality would then be implemented in another gem, e.g.
+`twittbot-platform-twitter` (naming TBD).  This gem will be listed in the
+`gems.rb` in the default template.
+
+Of course, this would need also need a (complete) change of how BotParts will
+work.
